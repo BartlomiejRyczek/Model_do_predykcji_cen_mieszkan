@@ -3,7 +3,7 @@ import h2o
 import pandas as pd
 import requests
 
-# Inicjalizacja H2O (tylko raz)
+# Inicjalizacja H2O
 @st.cache_resource
 def init_h2o_model():
     h2o.init()
@@ -13,7 +13,7 @@ model = init_h2o_model()
 
 st.title("📍 Predykcja ceny mieszkania (AutoML)")
 
-# -------------------------
+
 # Funkcja do pobierania współrzędnych
 def get_coordinates(address):
     url = 'https://nominatim.openstreetmap.org/search'
@@ -24,7 +24,7 @@ def get_coordinates(address):
         'limit': 1
     }
     headers = {
-        'User-Agent': 'mieszkanie-predictor/1.0 (twoj.email@example.com)'  # <- podaj dowolny e-mail
+        'User-Agent': 'mieszkanie-predictor/1.0'
     }
     try:
         response = requests.get(url, params=params, headers=headers, timeout=10)
@@ -49,7 +49,7 @@ def get_coordinates(address):
     else:
         return None, None, None
 
-# -------------------------
+
 # Formularz użytkownika
 with st.form("prediction_form"):
     area = st.number_input("Metraż [m²]", value=50.0)
@@ -58,16 +58,16 @@ with st.form("prediction_form"):
     developer = st.text_input("Deweloper", "DOM Development")
     submitted = st.form_submit_button("Oblicz cenę")
 
-# -------------------------
+
 # Predykcja po kliknięciu
 if submitted:
     lat, lng, city = get_coordinates(address)
     if lat and lng:
-        st.map(pd.DataFrame({'lat': [lat], 'lon': [lng]}))  # Mapa z lokalizacją
+        st.map(pd.DataFrame({'lat': [lat], 'lon': [lng]}))  
 
         data_dict = {
             "developer": [developer],
-            "investment": [city],  # teraz bez filtrowania
+            "investment": [city],  
             "area": [area],
             "rooms": [rooms],
             "lat": [lat],

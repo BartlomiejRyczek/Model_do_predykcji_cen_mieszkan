@@ -3,8 +3,8 @@ import pandas as pd
 import requests
 import pickle
 
-# ----------------------------
-# Załaduj model z Pickle
+
+# Załadowanie modelu z Pickle
 @st.cache_resource
 def load_model():
     with open("model_xgboost.pkl", "rb") as f:
@@ -14,7 +14,7 @@ model = load_model()
 
 st.title("📍 Predykcja ceny mieszkania (XGBoost)")
 
-# ----------------------------
+-
 # Funkcja geokodująca adres
 def get_coordinates(address):
     url = 'https://nominatim.openstreetmap.org/search'
@@ -40,7 +40,7 @@ def get_coordinates(address):
         st.error(f"Błąd geokodowania: {e}")
     return None, None, None
 
-# ----------------------------
+
 # Formularz użytkownika
 with st.form("prediction_form"):
     area = st.number_input("Metraż [m²]", value=50.0)
@@ -49,7 +49,7 @@ with st.form("prediction_form"):
     developer = st.text_input("Deweloper", "DOM Development")
     submitted = st.form_submit_button("Oblicz cenę")
 
-# ----------------------------
+
 # Predykcja po kliknięciu
 if submitted:
     lat, lng, city = get_coordinates(address)
@@ -59,7 +59,7 @@ if submitted:
         data_dict = {
             "developer": [developer],
             "investment": [city],
-            "number": ["M.01"],  # możesz też dodać pole formularza, jeśli chcesz
+            "number": ["M.01"], 
             "area": [area],
             "rooms": [rooms],
             "lat": [lat],
