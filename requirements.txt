@@ -1,0 +1,9 @@
+pandas
+numpy
+scikit-learn
+xgboost
+flask
+matplotlib
+seaborn
+jupyter
+h2o
